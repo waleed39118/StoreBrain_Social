@@ -1,0 +1,382 @@
+<title>أثير · Atheer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one RTL reading column; product sheet with a branded hero band, feature grid, a real clinic-day sequence, specs table. */
+:root {
+  --bg: #f4f8f9;
+  --surface: #ffffff;
+  --fg: #0c2230;
+  --muted: #4d6676;
+  --line: #d6e3e8;
+  --accent: #0f9488;
+  --accent-soft: #e0f4f1;
+  --sky: #1677a8;
+  --hero-bg: #0b1d2b;
+  --hero-fg: #eaf4f8;
+  --hero-muted: #9fb8c6;
+  --hero-accent: #2ec4b6;
+  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-en: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08141f; --surface: #0f2231; --fg: #e6f1f5; --muted: #93adbc; --line: #1f3a4c;
+    --accent: #2ec4b6; --accent-soft: #10303a; --sky: #7fdbff;
+    --hero-bg: #0b1d2b; --hero-fg: #eaf4f8; --hero-muted: #9fb8c6; --hero-accent: #2ec4b6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08141f; --surface: #0f2231; --fg: #e6f1f5; --muted: #93adbc; --line: #1f3a4c;
+  --accent: #2ec4b6; --accent-soft: #10303a; --sky: #7fdbff;
+  --hero-bg: #0b1d2b; --hero-fg: #eaf4f8; --hero-muted: #9fb8c6; --hero-accent: #2ec4b6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-ar); font-size: 17px; line-height: 1.75; direction: rtl; }
+.en { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+/* Hero */
+.hero { background: var(--hero-bg); color: var(--hero-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 56px;
+  background-image: radial-gradient(600px 320px at 85% 10%, rgba(46,196,182,.22), transparent 70%), radial-gradient(520px 300px at 10% 90%, rgba(127,219,255,.14), transparent 70%); }
+.hero .wrap { display: grid; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand svg { width: 64px; height: 64px; flex: none; }
+.brand .name { font-size: 40px; font-weight: 700; line-height: 1; }
+.brand .name .en { font-size: 18px; font-weight: 600; letter-spacing: 6px; color: var(--hero-muted); display: block; margin-top: 8px; text-align: right; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; max-width: 22ch; }
+.hero h1 em { font-style: normal; color: var(--hero-accent); }
+.hero .lead { font-size: 19px; color: var(--hero-muted); max-width: 62ch; }
+.hero .lead-en { font-size: 15px; color: var(--hero-muted); opacity: .85; text-align: right; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.fact { border: 1px solid rgba(46,196,182,.45); background: rgba(46,196,182,.10); color: var(--hero-fg); border-radius: 999px; padding: 6px 16px; font-size: 15px; font-weight: 500; }
+
+/* Sections */
+main section { padding-block: 52px; border-bottom: 1px solid var(--line); }
+main section:last-of-type { border-bottom: none; }
+.eyebrow { font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); direction: ltr; text-align: right; margin-bottom: 6px; }
+h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.sub { color: var(--muted); max-width: 66ch; margin-bottom: 28px; }
+
+/* Problem / solution */
+.ps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ps div { min-width: 0; }
+.ps h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.ps p { color: var(--muted); font-size: 16px; }
+.ps .arrow { color: var(--accent); font-weight: 700; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.feature .tag { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--sky); direction: ltr; text-align: right; letter-spacing: .5px; }
+.feature h3 { font-size: 20px; font-weight: 700; }
+.feature ul { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 16px; display: grid; gap: 4px; }
+
+/* Clinic day sequence (real order of events) */
+.day { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+.day li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-block: 16px; border-top: 1px dashed var(--line); counter-increment: step; }
+.day li:first-child { border-top: none; }
+.day li::before { content: counter(step); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-en); font-weight: 700; }
+.day h3 { font-size: 18px; font-weight: 600; }
+.day p { color: var(--muted); font-size: 16px; }
+.say { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--fg); font-size: 15px; }
+.say.en { font-size: 14px; }
+
+/* Ways to use */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.way { min-width: 0; }
+.way code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; direction: ltr; unicode-bidi: isolate; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--accent); }
+.way h3 { font-size: 18px; font-weight: 600; margin-block: 10px 4px; }
+.way p { color: var(--muted); font-size: 16px; }
+
+/* Safety */
+.safety { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; }
+.safety li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; min-width: 0; }
+.safety li::before { content: "✓"; font-weight: 700; color: var(--accent); font-family: var(--font-en); line-height: 1.75; }
+.safety b { font-weight: 600; }
+.safety span { color: var(--muted); }
+
+/* Specs table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: right; padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child th, tr:last-child td { border-bottom: none; }
+th { font-weight: 600; width: 34%; color: var(--muted); }
+td .en { font-size: 15px; }
+
+/* Package */
+.package { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.package div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.package b { display: block; font-weight: 600; }
+.package span { color: var(--muted); font-size: 15px; }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 14px; min-width: 0; }
+.plan.featured { border: 2px solid var(--accent); }
+.plan .tier { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.plan h3 { font-size: 21px; font-weight: 700; }
+.plan .who { color: var(--muted); font-size: 15px; }
+.plan .badge { font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price .amount { font-family: var(--font-en); font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--fg); }
+.price .per { color: var(--muted); font-size: 15px; }
+.plan dl { margin: 0; display: grid; gap: 6px; font-size: 15px; }
+.plan dl div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.plan dt { color: var(--muted); }
+.plan dd { margin: 0; font-family: var(--font-en); font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.includes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; }
+.includes li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; min-width: 0; color: var(--fg); font-size: 16px; }
+.includes li::before { content: "✓"; color: var(--accent); font-weight: 700; font-family: var(--font-en); }
+.price-note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+/* CTA + note */
+.cta { background: var(--hero-bg); color: var(--hero-fg); border-radius: 18px; padding: 30px; display: grid; gap: 8px; }
+.cta h2 { color: var(--hero-fg); margin: 0; }
+.cta p { color: var(--hero-muted); }
+.note { color: var(--muted); font-size: 14px; margin-top: 22px; max-width: 80ch; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .brand .name { font-size: 34px; }
+  th, td { padding: 10px 12px; }
+  th { width: 40%; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ec4b6"/><stop offset="1" stop-color="#7fdbff"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#lg)" stroke-width="6" opacity=".4"/>
+        <circle cx="100" cy="100" r="70" fill="url(#lg)"/>
+        <path d="M100 52 v96 M78 72 v56 M122 72 v56 M56 90 v20 M144 90 v20" stroke="#062a33" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+      <div class="name">أثير<span class="en">ATHEER</span></div>
+    </div>
+    <h1>موظف الاستقبال <em>الذكي</em> لعيادتك</h1>
+    <p class="lead">أثير مساعد افتراضي للاستقبال والإدارة في العيادات والمستشفيات. يتحدث مع المراجعين والطاقم بالعربية والإنجليزية، صوتًا وكتابة. يدير المواعيد وقائمة الانتظار، ويجري الحسابات الطبية والمالية، ويحدّث محتواه تلقائيًا دون إيقاف العمل.</p>
+    <p class="lead-en en">A bilingual voice-and-text receptionist and admin assistant for clinics and hospitals.</p>
+    <div class="facts">
+      <span class="fact">عربي · English</span>
+      <span class="fact">صوت وكتابة</span>
+      <span class="fact">يعمل دون إنترنت</span>
+      <span class="fact">76 اختبارًا آليًا</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="eyebrow">Why Atheer</div>
+    <h2>من مشاكل الاستقبال اليومية إلى حلول جاهزة</h2>
+    <p class="sub">أثير يتولى الأعمال المتكررة في الاستقبال، ليتفرغ الطاقم للمرضى.</p>
+    <div class="ps">
+      <div><h3>صالة انتظار مزدحمة</h3><p><span class="arrow">←</span> أرقام دور يومية، ونداء تلقائي، وتقدير لوقت الانتظار.</p></div>
+      <div><h3>مواعيد متضاربة</h3><p><span class="arrow">←</span> منع الحجز المزدوج، والتحقق من مناوبات الأطباء.</p></div>
+      <div><h3>حسابات يدوية مرهقة</h3><p><span class="arrow">←</span> حسابات فورية بدقة كاملة للجرعات والفواتير والمخزون.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Features</div>
+    <h2>ماذا يفعل أثير؟</h2>
+    <p class="sub">خمسة مكوّنات تعمل معًا، ويمكن استخدام كل منها عبر الطرفية أو الواجهة البرمجية.</p>
+    <div class="features">
+      <article class="feature">
+        <span class="tag">SecretaryCore</span>
+        <h3>الاستقبال</h3>
+        <ul>
+          <li>تسجيل حضور المريض والترحيب به باسمه الأول</li>
+          <li>إصدار أرقام الدور ونداؤها بالعربية والإنجليزية</li>
+          <li>الإعلان عن وصول الأطباء ومغادرتهم</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <span class="tag">Appointments</span>
+        <h3>المواعيد</h3>
+        <ul>
+          <li>حجز وتعديل وإلغاء مع منع التعارض</li>
+          <li>التحقق من مناوبات الأطباء والمواعيد المتاحة</li>
+          <li>تذكيرات المواعيد القادمة</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <span class="tag">Staff alerts</span>
+        <h3>تنبيه الطاقم</h3>
+        <ul>
+          <li>وصول مريض مهم</li>
+          <li>موعد متأخر أو مريض ينتظر</li>
+          <li>تعارض في الجدول</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <span class="tag">CalcEngine</span>
+        <h3>الحسابات</h3>
+        <ul>
+          <li>التحقق من الجرعات حسب دليل العيادة الدوائي</li>
+          <li>مساحة سطح الجسم ووظائف الكلى</li>
+          <li>توزيع التكلفة بين المريض والتأمين، والمخزون، ووقت الانتظار</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <span class="tag">AutoUpdater</span>
+        <h3>التحديث الذاتي</h3>
+        <ul>
+          <li>تحديث المصطلحات ودليل الجرعات ونماذج الصوت</li>
+          <li>تحقق من التوقيع الرقمي قبل التفعيل</li>
+          <li>تفعيل دون إيقاف، وتراجع تلقائي عند الخطأ</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <span class="tag">VoiceEngine</span>
+        <h3>الصوت</h3>
+        <ul>
+          <li>تحويل الكلام إلى نص بنماذج Whisper</li>
+          <li>نطق الردود بأصوات النظام أو بأصوات Piper</li>
+          <li>يعمل على جهاز العيادة دون إنترنت</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">A visit, step by step</div>
+    <h2>زيارة مريض مع أثير</h2>
+    <p class="sub">الردود أدناه منسوخة حرفيًا من البرنامج.</p>
+    <ol class="day">
+      <li><div><h3>الحجز</h3><p>يحجز الطاقم الموعد، ويرفض أثير أي وقت يتعارض مع موعد قائم أو يقع خارج مناوبة الطبيب.</p></div></li>
+      <li><div><h3>الوصول والترحيب</h3><p>يسجّل المريض حضوره برقم موعده ورقم ملفه، فيرحّب به أثير ويعطيه رقم دور.</p><span class="say">«رقمك هو 3. أمامك 2 من المراجعين. تفضل بالجلوس.»</span></div></li>
+      <li><div><h3>الانتظار</h3><p>يسأل المريض عن وقت الانتظار بالعربية أو الإنجليزية.</p><span class="say en">“Estimated wait for number 3 is about 45 minutes.”</span></div></li>
+      <li><div><h3>النداء</h3><p>ينادي أثير الرقم على السماعات باللغتين، دون ذكر اسم المريض.</p><span class="say">«الرقم 1، تفضل إلى الغرفة 2 من فضلك.»</span></div></li>
+      <li><div><h3>المحاسبة</h3><p>يحسب أثير حصة المريض وحصة التأمين: لخدمات بقيمة 500.00، يدفع المريض 196.00 وتدفع شركة التأمين 304.00.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">How it runs</div>
+    <h2>ثلاث طرق للاستخدام</h2>
+    <p class="sub">كلها تعمل على نفس البيانات ونفس القواعد.</p>
+    <div class="ways">
+      <div class="way"><code>atheer</code><h3>طرفية الاستقبال</h3><p>يكتب الموظف أو يتكلم بالعربية أو الإنجليزية، ويرد أثير فورًا.</p></div>
+      <div class="way"><code>atheer-server</code><h3>الشاشات والربط</h3><p>لوحة استقبال للطاقم، وشاشة انتظار للتلفاز، وجهاز تسجيل حضور للمراجعين، تعمل من المتصفح دون إنترنت. وواجهات REST وWebSocket للربط مع أنظمة العيادة.</p></div>
+      <div class="way"><code>atheer-admin</code><h3>أداة الإدارة</h3><p>إضافة الأطباء ومناوباتهم والمرضى، والحجز، وعرض التنبيهات، وتجهيز حزم التحديث.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Privacy &amp; safety</div>
+    <h2>الأمان والخصوصية</h2>
+    <p class="sub">قرارات مبنية في تصميم البرنامج، وليست إعدادات اختيارية.</p>
+    <ul class="safety">
+      <li><div><b>الصوت لا يغادر العيادة.</b> <span>التعرّف على الكلام والنطق يعملان على الجهاز نفسه.</span></div></li>
+      <li><div><b>النداء بالأرقام لا بالأسماء.</b> <span>والترحيب بالاسم الأول فقط، ويمكن إيقافه.</span></div></li>
+      <li><div><b>أوامر الطاقم محمية بمفتاح.</b> <span>ومعطّلة تمامًا حتى يُضبط المفتاح.</span></div></li>
+      <li><div><b>حماية من التخمين.</b> <span>يُوقف جهاز تسجيل الحضور بعد 5 محاولات خاطئة خلال 5 دقائق.</span></div></li>
+      <li><div><b>يتحقق من الجرعات ولا يصفها.</b> <span>كل نتيجة تتطلب مراجعة الطبيب.</span></div></li>
+      <li><div><b>تحديثات موقّعة رقميًا.</b> <span>للمحتوى فقط، ولا يُنزّل أي كود تلقائيًا.</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Specifications</div>
+    <h2>المواصفات التقنية</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>لغة البرمجة</th><td><span class="en">Python 3.11 – 3.13</span> (مختبر على الإصدارات الثلاثة)</td></tr>
+          <tr><th>الخادم والواجهات</th><td><span class="en">FastAPI · Uvicorn · REST · WebSocket</span></td></tr>
+          <tr><th>قاعدة البيانات</th><td><span class="en">SQLite</span> لعيادة واحدة، و<span class="en">PostgreSQL</span> للمستشفيات وتعدد الأجهزة</td></tr>
+          <tr><th>التعرّف على الكلام</th><td><span class="en">Whisper (faster-whisper / OpenAI Whisper)</span></td></tr>
+          <tr><th>النطق</th><td><span class="en">pyttsx3</span> (أصوات النظام) أو <span class="en">Piper</span> (أصوات طبيعية)</td></tr>
+          <tr><th>التوقيع الرقمي للتحديثات</th><td><span class="en">Ed25519 · SHA-256</span></td></tr>
+          <tr><th>الجودة</th><td>76 اختبارًا آليًا ناجحًا، وفحص للكود بأداة تحليل ثابت</td></tr>
+          <tr><th>اللغات</th><td>العربية والإنجليزية في كل الواجهات والردود</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Plans &amp; pricing</div>
+    <h2>الباقات والأسعار</h2>
+    <p class="sub">اشتراك شهري أو سنوي يشمل الترخيص والتحديثات والدعم الفني، مع رسوم تركيب لمرة واحدة. الدفع السنوي يوفّر قيمة شهرين.</p>
+    <div class="plans">
+      <article class="plan">
+        <div class="tier"><h3>عيادة</h3><span class="who">طبيب أو طبيبان</span></div>
+        <div class="price"><span class="amount">450</span><span class="per">ريال شهريًا</span></div>
+        <dl>
+          <div><dt>الاشتراك السنوي</dt><dd>4,500 SAR</dd></div>
+          <div><dt>التركيب والتدريب (مرة واحدة)</dt><dd>1,500 SAR</dd></div>
+          <div><dt>عدد الأطباء</dt><dd>2</dd></div>
+        </dl>
+      </article>
+      <article class="plan featured">
+        <div class="tier"><h3>مركز طبي</h3><span class="badge">الأنسب للمجمعات</span></div>
+        <span class="who">من 3 إلى 10 أطباء</span>
+        <div class="price"><span class="amount">1,200</span><span class="per">ريال شهريًا</span></div>
+        <dl>
+          <div><dt>الاشتراك السنوي</dt><dd>12,000 SAR</dd></div>
+          <div><dt>التركيب والتدريب (مرة واحدة)</dt><dd>4,000 SAR</dd></div>
+          <div><dt>عدد الأطباء</dt><dd>10</dd></div>
+        </dl>
+      </article>
+      <article class="plan">
+        <div class="tier"><h3>مستشفى</h3><span class="who">ومجمعات كبيرة</span></div>
+        <div class="price"><span class="amount">36,000</span><span class="per">ريال سنويًا فأكثر</span></div>
+        <dl>
+          <div><dt>نوع العقد</dt><dd>سنوي</dd></div>
+          <div><dt>التركيب والتكامل</dt><dd>حسب الطلب</dd></div>
+          <div><dt>عدد الأطباء</dt><dd>حسب العقد</dd></div>
+        </dl>
+      </article>
+    </div>
+    <ul class="includes">
+      <li>ترخيص استخدام أثير طوال مدة الاشتراك</li>
+      <li>تحديثات المصطلحات ودليل الجرعات ونماذج الصوت</li>
+      <li>دعم فني عند الأعطال والاستفسارات</li>
+      <li>لا توقف مفاجئ: تنبيه قبل انتهاء الاشتراك بـ 14 يومًا، ثم فترة سماح 14 يومًا</li>
+      <li>التجديد دون إيقاف العمل أو إعادة تشغيل الأجهزة</li>
+      <li>الترقية إلى باقة أكبر في أي وقت</li>
+    </ul>
+    <p class="price-note">الأسعار بالريال السعودي ولا تشمل ضريبة القيمة المضافة (15%). أجهزة العيادة (الحاسب والسماعات والميكروفون والشاشات) غير مشمولة.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">What you get</div>
+    <h2>محتويات الحزمة</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="package">
+      <div><b>الكود المصدري الكامل</b><span>منظّم في وحدات مستقلة وقابل للتوسعة</span></div>
+      <div><b>دليل التثبيت بالعربية</b><span>خطوة بخطوة لويندوز وماك ولينكس</span></div>
+      <div><b>توثيق باللغتين</b><span>README وشرح لبنية النظام وقاعدة البيانات</span></div>
+      <div><b>الاختبارات الآلية</b><span>76 اختبارًا تتحقق من سلامة كل مكوّن</span></div>
+      <div><b>فيديو تعريفي</b><span>دقيقة و57 ثانية بالعربية والإنجليزية</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>اطلب عرضًا تجريبيًا لعيادتك</h2>
+      <p>نعرض لك أثير وهو يعمل على بيانات تجريبية، ونجيب عن أسئلتك حول التثبيت والتخصيص.</p>
+      <p class="en" style="text-align:right">Request a live demo for your clinic.</p>
+    </div>
+    <p class="note">أثير أداة إدارية مساندة لطاقم العيادة، وليس جهازًا طبيًا ولا بديلًا عن الحكم السريري. نتائج التحقق من الجرعات تعتمد على دليل الجرعات الذي تعتمده العيادة، وتتطلب مراجعة الطبيب.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">أثير · Atheer</footer>
