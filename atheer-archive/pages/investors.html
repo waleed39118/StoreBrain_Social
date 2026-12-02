@@ -1,0 +1,243 @@
+<title>أثير للمستثمرين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: investor memo in one RTL column — thesis band, key figures, market, model, scenarios table, risks, roadmap. */
+:root {
+  --bg: #f4f8f9; --surface: #ffffff; --fg: #0c2230; --muted: #4d6676; --line: #d6e3e8;
+  --accent: #0f9488; --accent-soft: #e0f4f1; --sky: #1677a8; --warn: #a45f00; --warn-soft: #fdf1dc;
+  --hero-bg: #0b1d2b; --hero-fg: #eaf4f8; --hero-muted: #9fb8c6; --hero-accent: #2ec4b6;
+  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-en: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08141f; --surface: #0f2231; --fg: #e6f1f5; --muted: #93adbc; --line: #1f3a4c;
+    --accent: #2ec4b6; --accent-soft: #10303a; --sky: #7fdbff; --warn: #ffb84d; --warn-soft: #2e2412;
+    --hero-bg: #0b1d2b; --hero-fg: #eaf4f8; --hero-muted: #9fb8c6; --hero-accent: #2ec4b6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08141f; --surface: #0f2231; --fg: #e6f1f5; --muted: #93adbc; --line: #1f3a4c;
+  --accent: #2ec4b6; --accent-soft: #10303a; --sky: #7fdbff; --warn: #ffb84d; --warn-soft: #2e2412;
+  --hero-bg: #0b1d2b; --hero-fg: #eaf4f8; --hero-muted: #9fb8c6; --hero-accent: #2ec4b6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-ar); font-size: 17px; line-height: 1.75; direction: rtl; }
+.en, .num { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.hero { background: var(--hero-bg); color: var(--hero-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 52px); padding-bottom: 52px;
+  background-image: radial-gradient(600px 320px at 85% 10%, rgba(46,196,182,.20), transparent 70%); }
+.hero .wrap { display: grid; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand svg { width: 52px; height: 52px; flex: none; }
+.brand b { font-size: 30px; }
+.brand span { font-family: var(--font-en); color: var(--hero-muted); font-size: 14px; letter-spacing: 3px; }
+.kicker { font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: var(--hero-accent); text-transform: uppercase; direction: ltr; text-align: right; }
+.hero h1 { font-size: clamp(28px, 4.6vw, 42px); max-width: 24ch; }
+.hero p { color: var(--hero-muted); font-size: 18px; max-width: 64ch; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: -30px; position: relative; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.tile .v { font-family: var(--font-en); font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tile .k { color: var(--muted); font-size: 15px; }
+
+main section { padding-block: 48px; border-bottom: 1px solid var(--line); }
+main section:last-of-type { border-bottom: none; }
+.eyebrow { font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); direction: ltr; text-align: right; margin-bottom: 6px; }
+h2 { font-size: 27px; margin-bottom: 8px; }
+.sub { color: var(--muted); max-width: 68ch; margin-bottom: 24px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.two > div { min-width: 0; }
+h3 { font-size: 19px; margin-bottom: 6px; }
+ul.clean { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; color: var(--muted); }
+ul.clean b { color: var(--fg); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px; }
+th, td { text-align: right; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 14px; color: var(--muted); font-weight: 600; background: var(--bg); }
+tbody tr:last-child td { border-bottom: none; }
+td.n { font-family: var(--font-en); font-variant-numeric: tabular-nums; direction: ltr; text-align: left; white-space: nowrap; font-weight: 600; }
+.foot { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 80ch; }
+
+.risks { display: grid; gap: 12px; }
+.risk { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--warn); border-radius: 10px; padding: 14px 18px; display: grid; gap: 4px; min-width: 0; }
+.risk b { font-weight: 600; }
+.risk span { color: var(--muted); font-size: 16px; }
+.risk .m { color: var(--fg); font-size: 15px; }
+.risk .m::before { content: "المعالجة: "; color: var(--accent); font-weight: 600; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.road li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding-block: 14px; border-top: 1px dashed var(--line); }
+.road li:first-child { border-top: none; }
+.road .when { font-weight: 600; color: var(--accent); }
+.road p { color: var(--muted); }
+
+.status { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.status.done { background: var(--accent-soft); color: var(--accent); }
+.status.todo { background: var(--warn-soft); color: var(--warn); }
+
+.cta { background: var(--hero-bg); color: var(--hero-fg); border-radius: 18px; padding: 28px; display: grid; gap: 8px; }
+.cta h2 { color: var(--hero-fg); margin: 0; }
+.cta p { color: var(--hero-muted); }
+footer { padding-block: 26px 40px; color: var(--muted); font-size: 14px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 520px) { body { font-size: 16px; } .road li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ec4b6"/><stop offset="1" stop-color="#7fdbff"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="url(#lg)" stroke-width="6" opacity=".4"/><circle cx="100" cy="100" r="70" fill="url(#lg)"/><path d="M100 52 v96 M78 72 v56 M122 72 v56 M56 90 v20 M144 90 v20" stroke="#062a33" stroke-width="10" stroke-linecap="round"/></svg>
+      <div><b>أثير</b><br><span>ATHEER · INVESTOR BRIEF</span></div>
+    </div>
+    <div class="kicker">Investment opportunity</div>
+    <h1>موظف استقبال ذكي ثنائي اللغة لسوق العيادات الخليجي</h1>
+    <p>أثير برنامج جاهز يتولى أعمال الاستقبال في العيادات: المواعيد، وقائمة الانتظار، والنداء الصوتي، والحسابات. يُباع باشتراك شهري متكرر، ويعمل داخل العيادة دون إنترنت. المنتج مبني ومختبر، والمرحلة التالية هي التجربة الميدانية والانتشار.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tiles" role="list">
+    <div class="tile" role="listitem"><div class="v">76</div><div class="k">اختبارًا آليًا ناجحًا</div></div>
+    <div class="tile" role="listitem"><div class="v">SAR 450–1,200</div><div class="k">الاشتراك الشهري المقترح للعيادة والمركز</div></div>
+    <div class="tile" role="listitem"><div class="v">~2,500+</div><div class="k">مجمع طبي خاص في السعودية</div></div>
+    <div class="tile" role="listitem"><div class="v">~SAR 54M</div><div class="k">سقف نظري للسوق السعودي سنويًا</div></div>
+  </div>
+
+  <section>
+    <div class="eyebrow">Problem &amp; solution</div>
+    <h2>المشكلة والحل</h2>
+    <div class="two">
+      <div>
+        <h3>المشكلة</h3>
+        <ul class="clean">
+          <li><b>الاستقبال عنق زجاجة:</b> موظف الاستقبال يكلّف العيادة نحو 4,000–5,000 ريال شهريًا، ومعظم وقته في مهام متكررة.</li>
+          <li><b>أنظمة إدارة العيادات الكاملة مكلفة</b> (600–4,000+ ريال شهريًا) ولا تتولى التعامل الصوتي مع المراجعين.</li>
+          <li><b>منتجات «الاستقبال الذكي» العالمية</b> مصممة للإنجليزية وتعمل عبر السحابة، وهذا يصعّب اعتمادها لخصوصية بيانات المرضى.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>الحل: أثير</h3>
+        <ul class="clean">
+          <li><b>عربي أولًا</b> مع الإنجليزية، بالصوت والكتابة.</li>
+          <li><b>يعمل داخل العيادة دون إنترنت:</b> الصوت والبيانات لا تغادر المبنى.</li>
+          <li><b>يكمّل نظام العيادة الحالي</b> ولا يستبدله، فيسهل قرار الشراء.</li>
+          <li><b>سعر أقل</b> من الأنظمة الكاملة، ويعادل نحو 10% من راتب موظف استقبال للعيادة الصغيرة.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Product status</div>
+    <h2>حالة المنتج</h2>
+    <p class="sub">ما هو منجز اليوم، وما يحتاج تمويلًا لإنجازه.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المكوّن</th><th>الوصف</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>الاستقبال وقائمة الانتظار</td><td>تسجيل الحضور، وأرقام الدور، والنداء بالعربية والإنجليزية</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>المواعيد</td><td>منع التعارض، ومناوبات الأطباء، والتذكيرات، وتنبيهات الطاقم</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>الحسابات</td><td>التحقق من الجرعات، والتأمين، والمخزون، ووقت الانتظار</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>الخادم وواجهة الربط</td><td>واجهات REST وWebSocket لربط الشاشات والأنظمة</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>الشاشات</td><td>لوحة الاستقبال، وشاشة الانتظار للتلفاز، وجهاز تسجيل الحضور، مع تثبيت بنقرة واحدة</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>التحديث الذاتي والترخيص</td><td>تحديثات موقّعة رقميًا، وتراخيص اشتراك مع فترة سماح</td><td><span class="status done">منجز</span></td></tr>
+          <tr><td>تجربة ميدانية في عيادات</td><td>تشغيل فعلي مع ميكروفون وسماعات وطاقم حقيقي</td><td><span class="status todo">المرحلة التالية</span></td></tr>
+          <tr><td>حسابات متعددة للموظفين وسجل تدقيق</td><td>مطلوب للمستشفيات والمجمعات الكبيرة</td><td><span class="status todo">مخطط</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Market</div>
+    <h2>حجم السوق (السعودية)</h2>
+    <p class="sub">أرقام تقريبية من مصادر رسمية ومنشورات السوق، للتقدير وليست دراسة سوق مكتملة.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الشريحة</th><th>العدد التقريبي</th><th>الباقة</th><th>القيمة السنوية القصوى</th></tr></thead>
+        <tbody>
+          <tr><td>مجمعات طبية خاصة</td><td class="n">~2,500</td><td>مركز طبي (1,200 ريال شهريًا)</td><td class="n">SAR 36,000,000</td></tr>
+          <tr><td>مستشفيات</td><td class="n">499</td><td>عقد سنوي من 36,000 ريال</td><td class="n">SAR 17,964,000</td></tr>
+          <tr><td><b>المجموع (سقف نظري)</b></td><td></td><td></td><td class="n">≈ SAR 54,000,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">السقف النظري يفترض اشتراك كل المنشآت، ولا يُتوقع الوصول إليه. لا يشمل العيادات الفردية ولا دول الخليج الأخرى، وهي فرص توسع لاحقة. أعداد المجمعات الخاصة في جداول وزارة الصحة تتراوح بين نحو 2,400 و3,000 حسب السنة.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Business model</div>
+    <h2>نموذج العمل</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الباقة</th><th>شهري</th><th>سنوي</th><th>تركيب (مرة واحدة)</th></tr></thead>
+        <tbody>
+          <tr><td>عيادة (1–2 أطباء)</td><td class="n">SAR 450</td><td class="n">SAR 4,500</td><td class="n">SAR 1,500</td></tr>
+          <tr><td>مركز طبي (3–10 أطباء)</td><td class="n">SAR 1,200</td><td class="n">SAR 12,000</td><td class="n">SAR 4,000</td></tr>
+          <tr><td>مستشفى</td><td class="n">—</td><td class="n">SAR 36,000+</td><td>حسب الطلب</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">إيرادات متكررة من الاشتراكات، وإيراد إضافي من التركيب. البرنامج يعمل على أجهزة العيادة، فلا توجد تكاليف خوادم سحابية تتضاعف مع كل عميل. التكلفة الأساسية هي الدعم والتركيب. الأسعار قبل ضريبة القيمة المضافة، وهي مقترحة وتحتاج تأكيدًا في التجربة الميدانية.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Revenue scenarios</div>
+    <h2>سيناريوهات الإيرادات</h2>
+    <p class="sub">تقديرات مبنية على الأسعار المقترحة، وليست وعودًا. تفترض بقاء العملاء دون إلغاء.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>السيناريو</th><th>العملاء</th><th>الإيراد الشهري المتكرر</th><th>الإيراد السنوي التقريبي</th></tr></thead>
+        <tbody>
+          <tr><td>السنة الأولى (متحفظ)</td><td>8 عيادات + 2 مركز</td><td class="n">SAR 6,000</td><td class="n">≈ SAR 56,000</td></tr>
+          <tr><td>السنة الثانية (متوسط)</td><td>25 عيادة + 8 مراكز + مستشفى</td><td class="n">SAR 20,850</td><td class="n">≈ SAR 295,000</td></tr>
+          <tr><td>السنة الثالثة (نمو)</td><td>60 عيادة + 20 مركزًا + 3 مستشفيات</td><td class="n">SAR 51,000</td><td class="n">≈ SAR 747,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">السنة الأولى تحسب انضمام العملاء تدريجيًا (نحو نصف الإيراد السنوي الكامل) مع رسوم التركيب. السنتان الثانية والثالثة تحسبان الإيراد المتكرر السنوي مع عقود المستشفيات. التكاليف غير مطروحة: الدعم الفني، ورسوم الدفع، والسجل التجاري، والمحاسبة.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Risks</div>
+    <h2>المخاطر وطريقة معالجتها</h2>
+    <p class="sub">نعرضها بوضوح لأنها تؤثر في قرار الاستثمار.</p>
+    <div class="risks">
+      <div class="risk"><b>لم يُجرَّب ميدانيًا بعد</b><span>المنتج مختبر آليًا، لكنه لم يعمل في عيادة حقيقية.</span><span class="m">تجربة مع عيادتين أو ثلاث قبل البيع الواسع.</span></div>
+      <div class="risk"><b>التصنيف التنظيمي</b><span>ميزة التحقق من الجرعات قد تُصنَّف «برمجيات طبية» لدى هيئة الغذاء والدواء.</span><span class="m">استشارة تنظيمية، أو إطلاق النسخة الأولى دون هذه الميزة.</span></div>
+      <div class="risk"><b>تراخيص المكونات مفتوحة المصدر</b><span>بعض إصدارات مكتبة الصوت Piper بترخيص GPL.</span><span class="m">الاعتماد على أصوات النظام (pyttsx3) في النسخ المبيعة، ومراجعة قانونية للتراخيص.</span></div>
+      <div class="risk"><b>حماية الكود</b><span>البرنامج يعمل على أجهزة العميل، والترخيص التقني رادع لا يمنع النسخ كليًا.</span><span class="m">عقد اشتراك مكتوب مع كل عميل، مع الترخيص الرقمي الموقّع.</span></div>
+      <div class="risk"><b>المنافسة</b><span>أنظمة إدارة العيادات قد تضيف ميزات مشابهة.</span><span class="m">التركيز على العربية والعمل دون إنترنت، والتكامل مع الأنظمة القائمة بدل منافستها.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Roadmap</div>
+    <h2>خطة العمل</h2>
+    <ol class="road">
+      <li><span class="when">الأشهر 1–3</span><div><h3>التجربة الميدانية</h3><p>تشغيل أثير في 2–3 عيادات، وتأكيد الأسعار، وجمع شهادات العملاء.</p></div></li>
+      <li><span class="when">الأشهر 4–6</span><div><h3>الإطلاق التجاري</h3><p>السجل التجاري، وعقد الاشتراك، والمراجعة التنظيمية والقانونية، وأول 10 عملاء.</p></div></li>
+      <li><span class="when">الأشهر 7–12</span><div><h3>المجمعات والمستشفيات</h3><p>حسابات متعددة للموظفين وسجل تدقيق، والربط مع أنظمة إدارة العيادات الشائعة.</p></div></li>
+      <li><span class="when">السنة الثانية</span><div><h3>التوسع الخليجي</h3><p>الإمارات ودول الخليج الأخرى، وشراكات مع موزعي الأنظمة الطبية.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>نبحث عن شريك استثماري</h2>
+      <p>لتمويل التجربة الميدانية، والإطلاق التجاري، والمراجعة التنظيمية. يسعدنا عرض المنتج وهو يعمل، ومشاركة الكود والوثائق التقنية.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">أثير · Atheer — مصادر أرقام السوق: الهيئة العامة للإحصاء، ووزارة الصحة، ومنشورات مزوّدي أنظمة العيادات ومواقع الرواتب. الأرقام تقريبية.</footer>
